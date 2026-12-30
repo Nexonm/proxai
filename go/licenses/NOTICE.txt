@@ -1,0 +1,41 @@
+PROXAI THIRD-PARTY NOTICES
+
+This directory accompanies the macOS Proxai application, its service, and
+the two embedded Linux AmneziaWG server executables. It contains original
+third-party license texts, patent notices and authors files, together
+with preserved copyright and license statements from included source code.
+It does not replace or alter any upstream license, nor does it license the
+Proxai project's own code.
+
+The module-manifest.tsv file identifies the audited Go dependency graph for
+macOS arm64/amd64 production GUI and service, and Linux arm64/amd64 AWG server.
+The exact linked modules, checksums, target, toolchain and compiler/VCS
+settings for the actual packaged executables appear in BuildInfo/.
+The license-files.tsv file records the upstream origins and SHA-256 hashes
+of the copied license/notice files.
+
+Module license texts are preserved under texts/modules/. The Go compiler
+and standard library license, patent notices, selected vendored libraries
+and an additional conservative BoringSSL notice are under texts/go-toolchain/.
+SOURCE-NOTICES.txt preserves complete licensing/copyright comment blocks
+from the selected code and Wails' embedded JavaScript runtime source map
+(source paths are given before each notice; identical blocks are deduplicated).
+This includes notice obligations relating to gVisor's differently licensed
+files, Wails' RingQueue, nanoid, is-callable and HTMX-derived utilities,
+and third-party Go standard-library code. The Wails/Chromium attribution,
+Unicode data license, UCD 17.0.0 notice, LLVM compiler-rt notice and WireProxy
+upstream/fork license copies are provided under texts/supplemental/.
+The LLVM compiler-rt license is a conservative notice for possible compiler
+support code linked into the native macOS build; it is not an assertion
+that Apple Clang itself or its SDK is redistributed.
+
+Proxai's frontend uses its own HTML/CSS/JavaScript and system fonts. Wails'
+embedded desktop runtime does not have additional runtime npm dependencies;
+its source map identifies its bundled source files. The undici bootstrap
+loads the installed target application's own module, not a redistributed
+Node/undici library. macOS system frameworks and fonts are not bundled.
+
+The older THIRD_PARTY_AWG_LICENSES.txt is retained for compatibility. Where
+the original module licenses apply, the complete originals are supplied
+in this directory. When distributing the embedded Linux AWG executable
+separately, keep the accompanying notices with that distribution.

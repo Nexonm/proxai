@@ -1,0 +1,40 @@
+# path	upstream origin	SHA-256
+texts/go-toolchain/LICENSE	go1.27.4/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/go-toolchain/PATENTS	go1.27.4/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/go-toolchain/src/crypto/internal/boring/LICENSE	go1.27.4/src/crypto/internal/boring/LICENSE	56210f826b8f0fbac3160dfe55c97f4019eb6cdda3963b5a0eab8a8bdb62360e
+texts/go-toolchain/vendor/golang.org/x/crypto/LICENSE	go1.27.4/src/vendor/golang.org/x/crypto/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/go-toolchain/vendor/golang.org/x/crypto/PATENTS	go1.27.4/src/vendor/golang.org/x/crypto/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/go-toolchain/vendor/golang.org/x/net/LICENSE	go1.27.4/src/vendor/golang.org/x/net/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/go-toolchain/vendor/golang.org/x/net/PATENTS	go1.27.4/src/vendor/golang.org/x/net/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/go-toolchain/vendor/golang.org/x/sys/LICENSE	go1.27.4/src/vendor/golang.org/x/sys/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/go-toolchain/vendor/golang.org/x/sys/PATENTS	go1.27.4/src/vendor/golang.org/x/sys/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/go-toolchain/vendor/golang.org/x/text/LICENSE	go1.27.4/src/vendor/golang.org/x/text/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/go-toolchain/vendor/golang.org/x/text/PATENTS	go1.27.4/src/vendor/golang.org/x/text/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/github.com/MakeNowJust/heredoc/v2/LICENSE	github.com/MakeNowJust/heredoc/v2@v2.0.1/LICENSE	3cf06d7751ecd37a2822b9fa6ca09510436c0abbfdf3c6261f59c0f0a7f92fe3
+texts/modules/github.com/amnezia-vpn/amneziawg-go/v3/LICENSE	github.com/amnezia-vpn/amneziawg-go/v3@v3.1.20260828/LICENSE	9ec168d1f4af53f293be8bd2e882588f0e35af0334292d4ca4e5ede84408420e
+texts/modules/github.com/bropines/awg-wireproxy/LICENSE	github.com/bropines/awg-wireproxy@v1.2.6-0.20261009150836-02588433b632/LICENSE	59c7c927100fc33a6d95bd8ff6b9d0519dc76dbbd24aaa9c8728c1f480281d69
+texts/modules/github.com/go-ini/ini/LICENSE	github.com/go-ini/ini@v1.67.0/LICENSE	f6918bd93ffe07f4b2c61b8287c32cb3122e08aed0be50f1c7d0eddc87877a8f
+texts/modules/github.com/google/btree/LICENSE	github.com/google/btree@v1.1.3/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+texts/modules/github.com/things-go/go-socks5/LICENSE	github.com/things-go/go-socks5@v0.1.3/LICENSE	831892cd31b9eef0311bb1de9014527ef5d3592eed7add1f9f829510d2065e62
+texts/modules/github.com/wailsapp/wails/v3/LICENSE	github.com/wailsapp/wails/v3@v3.1.0/LICENSE	cede95c28e6e9d67d1c1e49e8ba3c20250c7d4080c3faca1579b6732327ae40d
+texts/modules/golang.org/x/crypto/LICENSE	golang.org/x/crypto@v0.59.0/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/modules/golang.org/x/crypto/PATENTS	golang.org/x/crypto@v0.59.0/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/golang.org/x/exp/LICENSE	golang.org/x/exp@v0.0.0-20260410095643-746e56fc9e2f/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/modules/golang.org/x/exp/PATENTS	golang.org/x/exp@v0.0.0-20260410095643-746e56fc9e2f/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/golang.org/x/net/LICENSE	golang.org/x/net@v0.63.0/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/modules/golang.org/x/net/PATENTS	golang.org/x/net@v0.63.0/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/golang.org/x/sys/LICENSE	golang.org/x/sys@v0.50.0/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/modules/golang.org/x/sys/PATENTS	golang.org/x/sys@v0.50.0/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/golang.org/x/term/LICENSE	golang.org/x/term@v0.48.0/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/modules/golang.org/x/term/PATENTS	golang.org/x/term@v0.48.0/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/golang.org/x/time/LICENSE	golang.org/x/time@v0.15.0/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
+texts/modules/golang.org/x/time/PATENTS	golang.org/x/time@v0.15.0/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+texts/modules/gvisor.dev/gvisor/AUTHORS	gvisor.dev/gvisor@v0.0.0-20261009044828-bd481cb16efb/AUTHORS	16818597d03ff1b20e9a5e6eeedb3108acde75ec30c3edba534892b1a66b1e71
+texts/modules/gvisor.dev/gvisor/LICENSE	gvisor.dev/gvisor@v0.0.0-20261009044828-bd481cb16efb/LICENSE	0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9
+texts/supplemental/chromium/LICENSE	https://chromium.googlesource.com/chromium/src/+/HEAD/LICENSE?format=TEXT (base64 decoded; reference in Wails screenmanager.go)	368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b
+texts/supplemental/llvm-compiler-rt/LICENSE.TXT	https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-21.1.0/compiler-rt/LICENSE.TXT (conservative compiler-runtime notice)	1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d
+texts/supplemental/unicode/LICENSE	https://www.unicode.org/license.txt (Unicode License V3)	e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
+texts/supplemental/unicode/UCD-17.0.0-ReadMe.txt	https://www.unicode.org/Public/17.0.0/ucd/ReadMe.txt	9fe1a90bd32659d7953616283dc2bffaa165518aae9ace026040c42c559ba606
+texts/supplemental/wireproxy-upstream/artem-russkikh-LICENSE	https://github.com/artem-russkikh/wireproxy-awg/blob/HEAD/LICENSE (fork attribution)	12e05cf70e2876d0cfd1c649e1c0032f82a370b365dcccd7d5a03feee17f2625
+texts/supplemental/wireproxy-upstream/windtf-LICENSE	https://github.com/windtf/wireproxy/blob/HEAD/LICENSE (original fork attribution)	12e05cf70e2876d0cfd1c649e1c0032f82a370b365dcccd7d5a03feee17f2625
+SOURCE-NOTICES.txt	Verbatim copyright and license comment blocks from audited Go/Wails source graph	1efc677131da785cc999cbf55d4d310de2c0e00e961dbe6b0c98fc98148ae9fb

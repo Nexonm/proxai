@@ -31,15 +31,33 @@ trap 'rm -rf "$TMP"' EXIT
 OUT="$TMP/Proxai.app/Contents/MacOS"
 mkdir -p "$OUT" "$TMP/Proxai.app/Contents/Resources"
 AWG_RESOURCES="$TMP/Proxai.app/Contents/Resources"
+LICENSE_RESOURCES="$AWG_RESOURCES/ThirdPartyLicenses"
+mkdir -p "$LICENSE_RESOURCES/BuildInfo"
+cp ../LICENSE "$AWG_RESOURCES/LICENSE"
+./licenses/verify-files.sh
+cp -R licenses/texts "$LICENSE_RESOURCES/texts"
+cp licenses/NOTICE.txt licenses/SOURCE-NOTICES.txt licenses/module-manifest.tsv licenses/license-files.tsv THIRD_PARTY_AWG_LICENSES.txt "$LICENSE_RESOURCES/"
 cp cmd/clp-gui/icons/Proxai.icns "$AWG_RESOURCES/Proxai.icns"
 for arch in amd64 arm64; do
   CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -ldflags "-s -w" -o "$TMP/clp-awg-server-$arch" ./cmd/clp-awg-server
+  ./licenses/verify-build.sh "$TMP/clp-awg-server-$arch" "linux-$arch-awg" "$LICENSE_RESOURCES/BuildInfo/linux-$arch-awg.txt"
   gzip -9 -c "$TMP/clp-awg-server-$arch" > "$AWG_RESOURCES/clp-awg-server-linux-$arch.gz"
 done
 
 export MACOSX_DEPLOYMENT_TARGET=13.0
-CGO_ENABLED=1 go build -tags production -trimpath -ldflags "-s -w" -o "$OUT/Proxai-gui" ./cmd/clp-gui
-CGO_ENABLED=1 go build -trimpath -o "$OUT/Proxai-service" ./cmd/clp
+mac_arch="$(go env GOARCH)"
+# Use Apple's developer-tool shims so the selected macOS SDK is resolved
+# correctly (invoking the raw toolchain clang can miss SDK headers).
+export CC=/usr/bin/clang
+export CXX=/usr/bin/clang++
+CGO_ENABLED=1 GOOS=darwin GOARCH="$mac_arch" go build -tags production -trimpath -ldflags "-s -w" -o "$OUT/Proxai-gui" ./cmd/clp-gui
+CGO_ENABLED=1 GOOS=darwin GOARCH="$mac_arch" go build -trimpath -o "$OUT/Proxai-service" ./cmd/clp
+./licenses/verify-build.sh "$OUT/Proxai-gui" "darwin-$mac_arch-gui" "$LICENSE_RESOURCES/BuildInfo/darwin-$mac_arch-gui.txt"
+./licenses/verify-build.sh "$OUT/Proxai-service" "darwin-$mac_arch-service" "$LICENSE_RESOURCES/BuildInfo/darwin-$mac_arch-service.txt"
+# Record the native compiler and OS SDK context without absolute user paths.
+printf 'MACOSX_DEPLOYMENT_TARGET=%s\n' "$MACOSX_DEPLOYMENT_TARGET" > "$LICENSE_RESOURCES/BuildInfo/native-compiler.txt"
+xcrun clang --version | sed '/^InstalledDir:/d' >> "$LICENSE_RESOURCES/BuildInfo/native-compiler.txt"
+xcrun --show-sdk-version | awk '{print "macOS SDK " $0}' >> "$LICENSE_RESOURCES/BuildInfo/native-compiler.txt"
 ln -s Proxai-gui "$OUT/clp-gui"
 ln -s Proxai-service "$OUT/proxai"
 
