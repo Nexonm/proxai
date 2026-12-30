@@ -7,6 +7,7 @@ import (
 	"crypto/ed25519"
 	"crypto/sha256"
 	"crypto/x509"
+	"debug/macho"
 	"encoding/hex"
 	"encoding/pem"
 	"errors"
@@ -122,15 +123,31 @@ func validateArtifact(c *updater.Client, data []byte, path string) error {
 	if out, err := exec.Command("/usr/bin/codesign", "--verify", "--deep", "--strict", stage.AppPath).CombinedOutput(); err != nil {
 		return fmt.Errorf("invalid app code signature: %w: %s", err, out)
 	}
-	arch := u.Artifact.Arch
-	if arch == "amd64" {
-		arch = "x86_64"
-	}
 	for _, name := range []string{"Proxai-gui", "Proxai-service"} {
-		out, err := exec.Command("/usr/bin/lipo", "-verify_arch", arch, filepath.Join(stage.AppPath, "Contents/MacOS", name)).CombinedOutput()
-		if err != nil {
-			return fmt.Errorf("%s architecture mismatch: %w: %s", name, err, out)
+		if err := validateArchitecture(filepath.Join(stage.AppPath, "Contents/MacOS", name), u.Artifact.Arch); err != nil {
+			return fmt.Errorf("%s architecture mismatch: %w", name, err)
 		}
+	}
+	return nil
+}
+
+func validateArchitecture(path, arch string) error {
+	var want macho.Cpu
+	switch arch {
+	case "arm64":
+		want = macho.CpuArm64
+	case "amd64":
+		want = macho.CpuAmd64
+	default:
+		return errors.New("unsupported architecture")
+	}
+	file, err := macho.Open(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	if file.Cpu != want {
+		return fmt.Errorf("expected %s, got %s", want, file.Cpu)
 	}
 	return nil
 }
