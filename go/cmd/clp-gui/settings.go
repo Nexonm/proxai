@@ -178,6 +178,10 @@ func (g *GUI) ServiceInfo() ServiceInfo {
 	}
 	_, cfgErr := proxy.LoadConfig(configPath())
 	info.NeedsRepair, _ = serviceRepairReason(info.Installed, st, cfgErr)
+	if info.Installed && proxy.ServiceIPCNeedsRepair() {
+		info.NeedsRepair = true
+		info.NeedsUpdate = true
+	}
 	return info
 }
 
@@ -188,7 +192,7 @@ func (g *GUI) RepairService() error {
 	if err != nil {
 		return err
 	}
-	if err = asAdmin(clpBin, "service", "-user", u.Username, "repair"); err != nil {
+	if err = asAdmin(clpBin, "service", "-fallback-user", u.Username, "repair"); err != nil {
 		return err
 	}
 	g.probe()

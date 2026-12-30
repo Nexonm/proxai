@@ -110,7 +110,7 @@ func main() {
 		o, _ := parseArgs(cmd, args, "n", "")
 		code = cmdLogs(o.n)
 	case "service":
-		o, rest := parseArgs(cmd, args, "user", "install|repair|uninstall")
+		o, rest := parseArgs(cmd, args, "user fallback-user", "install|repair|uninstall")
 		code = cmdService(o, rest)
 	case "run":
 		o, _ := parseArgs(cmd, args, "idle", "")
@@ -126,6 +126,7 @@ func main() {
 
 // opts holds the flags a command accepted; every command also takes -config.
 type opts struct {
+	fallbackUser string
 	config, user string
 	json, idle   bool
 	n            int
@@ -146,7 +147,9 @@ func parseArgs(cmd string, args []string, flags, argsUsage string) (*opts, []str
 		case "idle":
 			fs.BoolVar(&o.idle, "idle", false, "start without bringing the proxy up (up does that over the API)")
 		case "user":
-			fs.StringVar(&o.user, "user", "", "user the daemon runs as: its ~/.ssh/config and key are used (default: the user who ran sudo)")
+			fs.StringVar(&o.user, "user", "", "explicit user the daemon runs as; repair otherwise keeps the existing account")
+		case "fallback-user":
+			fs.StringVar(&o.fallbackUser, "fallback-user", "", "repair fallback when the existing service account is unavailable")
 		case "n":
 			fs.IntVar(&o.n, "n", 50, "number of lines")
 		}

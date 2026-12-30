@@ -25,3 +25,5 @@ func macOnly(cmd string) int {
 	fmt.Fprintf(os.Stderr, "✗ %s is macOS only for now\n", cmd)
 	return 1
 }
+
+func serviceIPCInstalled() bool { return false }
