@@ -12,7 +12,6 @@
   <a href="https://github.com/Nexonm/proxai/tree/v0.2.4"><img alt="Version 0.2.4" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
   <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
-  <img alt="Private preview" src="docs/assets/preview.svg">
 </p>
 
 <p align="center">
@@ -20,13 +19,11 @@
 </p>
 
 > [!IMPORTANT]
-> **Private preview.** Version 0.2.4 is a development snapshot, not a publicly distributed or notarized release. Test it on a trusted, disposable Mac or VM. Public installation packages and automatic updates are not available yet. See the [release checklist](docs/release-checklist.md).
+> **Private preview.** Version 0.2.4 is not notarized. Build Proxai from source; public installers and automatic updates are not available yet. See the [release checklist](docs/release-checklist.md).
 
 ## Why Proxai?
 
-Proxai is a menu bar application for people who run their own proxy infrastructure. It manages SSH and AmneziaWG connections, monitors their health and exposes local HTTP and SOCKS5 proxies. Open only the applications you want to route through the proxy, such as a browser or a development tool, rather than redirecting all traffic on your Mac.
-
-You bring your own Linux server. Proxai is a client and server-management tool, not a VPN subscription or a hosted proxy service.
+Proxai manages SSH and AmneziaWG connections from the macOS menu bar. It provides local HTTP and SOCKS5 proxies for selected applications, keeping other traffic on your usual connection. You supply and administer your own Linux server; there is no hosted proxy service.
 
 ## Features
 
@@ -62,29 +59,27 @@ The GUI and CLI control the same background service. Switching routes may interr
 
 ### Requirements
 
-- macOS 13 or later; Apple Silicon builds have been tested. The build targets the architecture of the build machine.
+- macOS 13 or later. Builds target the Mac’s architecture; Apple Silicon has been tested.
 - Git, the Go version specified in [`go/go.mod`](go/go.mod), and Xcode command line tools for building from source.
 - A Linux server that you own or administer, reachable over SSH, with a root or sudo-enabled account for initial setup. AWG requires Linux `amd64` or `arm64` and a reachable UDP port.
 
-### 1. Build a preview package
-
-With access to the private repository:
+### 1. Build from source
 
 ```bash
-git clone --branch v0.2.4 https://github.com/Nexonm/proxai.git
+git clone https://github.com/Nexonm/proxai.git
 cd proxai/go
 package_dir="$(mktemp -d)"
 ./gui-build.sh --package "$package_dir"
 codesign --verify --deep --strict "$package_dir/Proxai.app"
 ```
 
-The resulting `Proxai.app` is ad-hoc signed. This command builds a separate package and does not install, launch or replace your running app. Ad-hoc signing is not publisher verification.
+`--package` creates an ad-hoc signed `Proxai.app` in the specified directory without installing or launching it. Ad-hoc signing does not verify the publisher.
 
-### 2. Install on a test Mac
+### 2. Install the app
 
-On a clean test Mac, copy `Proxai.app` into `/Applications` and open it. Use the normal macOS approval dialogs if required; do not disable Gatekeeper. In the menu bar, open Proxai and use **Install…** to set up the background service. Administrator approval is required for that operation.
+Copy `Proxai.app` into `/Applications` and open it. Confirm the launch in macOS if prompted. Choose **Install…** from the Proxai menu to set up the background service (requires administrator rights).
 
-If you are upgrading an existing installation, back up your configuration and keys first. The repair action in **Settings → Advanced → Background service** is intended to recover storage access after a Mac migration. Do not use the installation script to overwrite a working service during testing.
+Before upgrading, back up your configuration and keys. If storage permissions are wrong after migrating to a new Mac, use **Settings → Advanced → Background service** to repair the service.
 
 ### 3. Add a server and connect
 
@@ -93,7 +88,7 @@ If you are upgrading an existing installation, back up your configuration and ke
 3. Choose the server's role and complete the wizard. An exit server is required; relay servers are optional. If AWG is unavailable, SSH can still be used.
 4. Open **Routes** and select Auto or a specific route. Check the connection status before opening apps through Proxai.
 
-Server provisioning changes the remote server's configuration. Use a test server or review the [setup script](go/internal/serversetup/server-setup.sh) first.
+Server provisioning modifies SSH and AWG configuration on the server. Review the [setup script](go/internal/serversetup/server-setup.sh) for details.
 
 ## Usage
 
@@ -146,7 +141,7 @@ eval "$(prx env)"
 
 Only programs that honor proxy settings or environment variables use these endpoints.
 
-### Remove the test installation
+### Uninstall
 
 Disable **Open the menu bar app at login** in Settings, then stop the proxy and uninstall the background service and command line tool from **Settings → Advanced** (or use `sudo prx service uninstall` followed by `sudo prx tool uninstall` if the CLI is installed). Quit Proxai and move the app to Trash. Remove any Dock launchers you created. Your routes and keys are separate from the app; back them up and keep them if you plan to reinstall. Removing the Mac app does not undo remote server provisioning.
 
@@ -159,7 +154,7 @@ Disable **Open the menu bar app at login** in Settings, then stop the proxy and 
 | Permission error after Mac migration | Open Settings and inspect the background service repair action. Never make keys or configuration world-writable. |
 | An app is not using the proxy | Open it using its Proxai launcher or check its own proxy settings. |
 
-The **Log** screen and `prx status` can help diagnose a failure. Review copied diagnostics before sharing them: they may contain server addresses and configuration details.
+Use the **Log** screen and `prx status` for diagnostics. Remove server addresses and other private details before sharing logs.
 
 ## Development
 
@@ -197,4 +192,4 @@ Node.js and Python 3 are needed for the latter two checks. External server and p
 
 ## License
 
-Proxai is licensed under the [MIT License](LICENSE). Third-party components retain their own licenses. The repository and binary distribution remain in private preview.
+Proxai is licensed under the [MIT License](LICENSE). Third-party components retain their own licenses.

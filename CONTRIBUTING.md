@@ -1,6 +1,6 @@
 # Contributing to Proxai
 
-Thanks for helping improve Proxai. Bug fixes, documentation, tests, translations and usability improvements are welcome. English and Russian are both fine for issues and pull requests.
+Issues and pull requests may be written in English or Russian.
 
 ## Before you start
 
@@ -22,10 +22,10 @@ Thanks for helping improve Proxai. Bug fixes, documentation, tests, translations
    python3 tests/gui-bundle-test.py
    ```
 
-4. For app packaging changes, verify an isolated build with `./gui-build.sh --package "$(mktemp -d)"`. This doesn't replace the installed app. Privileged and external-server tests require an isolated test environment.
+4. For app packaging changes, run `./gui-build.sh --package "$(mktemp -d)"` from `go/`. Use an isolated environment for tests that change service permissions or configure remote servers.
 5. Open a pull request describing the problem, your solution, and how you tested it. If the change affects configuration or service installation, describe upgrade and rollback behavior.
 
-Use the Go version from `go/go.mod`, Xcode command line tools, Node.js and Python 3. Prefer simple changes that fit the existing architecture.
+Use the Go version from [`go/go.mod`](go/go.mod), Xcode command line tools, Node.js and Python 3.
 
 ## Project boundaries
 
