@@ -9,17 +9,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nexonm/proxai/tree/v0.2.5"><img alt="Version 0.2.5" src="docs/assets/version.svg"></a>
+  <a href="https://github.com/Nexonm/proxai/releases/latest"><img alt="Version 0.3.0" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
   <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#usage">Usage</a> · <a href="#development">Development</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.ru.md">Русский</a>
+  <a href="https://proxai.nexonm.space/en/">Download</a> · <a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#usage">Usage</a> · <a href="#development">Development</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.ru.md">Русский</a>
 </p>
 
 > [!IMPORTANT]
-> **Private preview.** Version 0.2.5 is not notarized. Build Proxai from source; public installers and automatic updates are not available yet. See the [release checklist](docs/release-checklist.md).
+> **macOS security:** Prebuilt packages are ad-hoc signed, not notarized. Verify the SHA-256 checksum, and decide whether to trust the app before allowing it in macOS. See [Apple’s instructions](https://support.apple.com/en-us/102445).
 
 ## Why Proxai?
 
@@ -35,6 +35,7 @@ Proxai manages SSH and AmneziaWG connections from the macOS menu bar. It provide
 | Multiple servers | Select an exit server, add relays and compose multi-hop SSH routes. |
 | Server setup | Guided SSH host-key verification and provisioning; if AWG setup fails, a working SSH route can still be saved. |
 | Health and recovery | Connection checks, reconnect controls, status notifications and a service repair action. |
+| Signed updates | Automatic checks; verified downloads and administrator-approved installation with service rollback. |
 | macOS integration | Menu bar, Dock launchers, optional background service, English and Russian UI. |
 | Local diagnostics | Inspect routes, status and logs; optional connection statistics are stored locally. |
 
@@ -59,11 +60,15 @@ The GUI and CLI control the same background service. Switching routes may interr
 
 ### Requirements
 
-- macOS 13 or later. Builds target the Mac’s architecture; Apple Silicon has been tested.
-- Git, the Go version specified in [`go/go.mod`](go/go.mod), and Xcode command line tools for building from source.
+- macOS 13 or later. The prebuilt package is for Apple Silicon; Intel builds from source have not been tested end to end.
+- For source builds only: Git, the Go version specified in [`go/go.mod`](go/go.mod), and Xcode command line tools for building from source.
 - A Linux server that you own or administer, reachable over SSH, with a root or sudo-enabled account for initial setup. AWG requires Linux `amd64` or `arm64` and a reachable UDP port.
 
-### 1. Build from source
+### 1. Get Proxai
+
+Download the Apple Silicon ZIP from [the Proxai website](https://proxai.nexonm.space/en/) or [GitHub Releases](https://github.com/Nexonm/proxai/releases/latest), verify its SHA-256 checksum and extract it.
+
+Alternatively, build from source:
 
 ```bash
 git clone https://github.com/Nexonm/proxai.git
@@ -82,7 +87,7 @@ Copy `Proxai.app` into `/Applications` and open it. Confirm the launch in macOS 
 Before upgrading, back up your configuration and keys. If storage permissions are wrong after migrating to a new Mac, use **Settings → Advanced → Background service** to repair the service.
 
 
-For releases with the update installer (0.3.0 and later), open **Settings → Software updates**. The first upgrade from 0.2.5 is manual. Later checks are automatic by default, while installation requires administrator approval. See [the update design and release guide](docs/auto-update.md).
+For releases with the update installer (0.3.0 and later), open **Settings → Software updates**. The first upgrade from 0.2.5 is manual. Later checks run at launch and every two days by default. Installation requires administrator approval. See [the update design and release guide](docs/auto-update.md).
 
 ### 3. Add a server and connect
 

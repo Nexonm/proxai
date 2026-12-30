@@ -4,7 +4,7 @@ Proxai manages local proxy connections, SSH credentials and remote server setup.
 
 ## Supported versions
 
-Proxai is currently a private development preview. There is no supported public release or patch commitment yet. Please report issues against the latest development branch and include the affected version or commit.
+Proxai is an independently maintained open-source project. Please report security issues affecting the latest [release](https://github.com/Nexonm/proxai/releases/latest) or main branch and include the affected version or commit.
 
 ## Reporting a vulnerability
 
