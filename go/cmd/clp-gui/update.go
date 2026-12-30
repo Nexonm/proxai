@@ -17,7 +17,7 @@ import (
 	"proxai/internal/version"
 )
 
-const updateEvery = 6 * time.Hour
+const updateEvery = 48 * time.Hour
 
 // UpdateInfo is read by the settings page. Release notes are plain text.
 type UpdateInfo struct {
