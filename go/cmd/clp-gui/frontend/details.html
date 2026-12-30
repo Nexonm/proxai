@@ -319,6 +319,20 @@
         <select id="set-delay" aria-label="Delay"><option value="30">30 s</option><option value="60">1 min</option><option value="300">5 min</option></select></label>
       <label class="opt"><input type="checkbox" id="set-back"><span class="grow">Notify when it is back</span></label>
     </div>
+    <div class="card">
+      <div class="row">
+        <div class="grow"><h2>Software updates</h2><div id="update-status" class="small" role="status">Check for an update when you are ready.</div></div>
+        <button id="update-check" class="btn">Check for updates…</button>
+      </div>
+      <label class="opt"><input type="checkbox" id="set-auto-updates"><span class="grow">Check for updates automatically</span></label>
+      <div id="update-notes" class="small" style="white-space: pre-wrap; overflow-wrap: anywhere" hidden></div>
+      <div id="update-install-row" class="row" hidden>
+        <div id="update-size" class="grow small"></div>
+        <button id="update-setup" class="btn" hidden>Enable update installation…</button>
+        <button id="update-install" class="btn primary" hidden>Download and install…</button>
+      </div>
+      <p id="update-approval" class="small" hidden>Updates require your approval. The proxy may briefly disconnect while the service restarts.</p>
+    </div>
     <details class="adv">
       <summary>Advanced: background service, command line tool, routes file</summary>
       <div class="adv-body">

@@ -86,6 +86,7 @@ func main() {
 		g.notifier.RequestNotificationAuthorization()
 		g.registerNotificationActions()
 		go g.pump(context.Background())
+		go g.updateLoop(context.Background())
 	})
 
 	if err := app.Run(); err != nil {
@@ -97,6 +98,10 @@ func (g *GUI) configureTrayMenu() {
 	tr := localizer(g.UILanguage())
 	menu := g.app.NewMenu()
 	menu.Add(tr("Details…")).OnClick(func(*application.Context) { g.OpenDetails("overview") })
+	menu.Add(tr("Check for updates…")).OnClick(func(*application.Context) {
+		g.OpenDetails("settings")
+		go g.CheckForUpdates()
+	})
 	menu.AddSeparator()
 	menu.Add(tr("Quit menu bar app (proxy keeps running)")).OnClick(func(*application.Context) { g.app.Quit() })
 	g.tray.SetMenu(menu)

@@ -81,6 +81,9 @@ Copy `Proxai.app` into `/Applications` and open it. Confirm the launch in macOS 
 
 Before upgrading, back up your configuration and keys. If storage permissions are wrong after migrating to a new Mac, use **Settings → Advanced → Background service** to repair the service.
 
+
+For releases with the update installer (0.3.0 and later), open **Settings → Software updates**. The first upgrade from 0.2.5 is manual. Later checks are automatic by default, while installation requires administrator approval. See [the update design and release guide](docs/auto-update.md).
+
 ### 3. Add a server and connect
 
 1. Open **Servers → Add server…**. Enter the address, SSH port and initial administrative login for a server you control.

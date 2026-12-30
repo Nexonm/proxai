@@ -44,6 +44,8 @@ Commands:
   logs [-n N]               Last N lines of the daemon log (default 50)
   service [-user U] install|repair|uninstall
                             Run the daemon at boot via launchd as U (default: who ran sudo), needs sudo
+  update setup | apply <envelope> <archive>
+                            Set up or apply a signed macOS update (administrator authorization)
   run [-idle]               Run the daemon in the foreground (what launchd and up start)
   help                      Show this help
 
@@ -111,7 +113,9 @@ func main() {
 		code = cmdLogs(o.n)
 	case "service":
 		o, rest := parseArgs(cmd, args, "user fallback-user", "install|repair|uninstall")
-		code = cmdService(o, rest)
+		code = cmdServiceWithUpdateLock(o, rest)
+	case "update":
+		code = cmdUpdate(args)
 	case "run":
 		o, _ := parseArgs(cmd, args, "idle", "")
 		code = cmdRun(o.config, o.idle)

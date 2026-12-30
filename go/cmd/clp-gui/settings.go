@@ -49,12 +49,13 @@ const legacyServicePlist = "/Library/LaunchDaemons/com.proxai.plist"
 // Settings are per user, in ~/Library/Application Support/proxai/gui.json.
 // OpenAtLogin is not stored there: it is the login item's real state.
 type Settings struct {
-	Language       string `json:"language"`
-	NotifyDown     bool   `json:"notifyDown"`
-	NotifyDelaySec int    `json:"notifyDelaySec"`
-	NotifyBack     bool   `json:"notifyBack"`
-	ShowLabel      bool   `json:"showLabel"`
-	OpenAtLogin    bool   `json:"openAtLogin"`
+	Language         string `json:"language"`
+	NotifyDown       bool   `json:"notifyDown"`
+	NotifyDelaySec   int    `json:"notifyDelaySec"`
+	NotifyBack       bool   `json:"notifyBack"`
+	ShowLabel        bool   `json:"showLabel"`
+	OpenAtLogin      bool   `json:"openAtLogin"`
+	AutoCheckUpdates bool   `json:"autoCheckUpdates"`
 }
 
 func settingsPath() string {
@@ -62,7 +63,7 @@ func settingsPath() string {
 }
 
 func loadSettings() Settings {
-	s := Settings{Language: languageEN, NotifyDown: true, NotifyDelaySec: 30, NotifyBack: true}
+	s := Settings{Language: languageEN, NotifyDown: true, NotifyDelaySec: 30, NotifyBack: true, AutoCheckUpdates: true}
 	if data, err := os.ReadFile(settingsPath()); err == nil {
 		json.Unmarshal(data, &s)
 	}

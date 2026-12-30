@@ -504,5 +504,21 @@
   "AWG installation cancelled": "Установка AWG отменена",
   "Background service needs repair": "Требуется восстановление службы",
   "Proxai could not access its settings or start its service. Restore access without deleting your routes or keys.": "Proxai не может получить доступ к настройкам или запустить службу. Восстановите доступ без удаления маршрутов и ключей.",
-  "Repair service…": "Восстановить службу…"
+  "Repair service…": "Восстановить службу…",
+  "Software updates": "Обновление приложения",
+  "Check for an update when you are ready.": "Проверьте наличие обновлений.",
+  "Check for updates…": "Проверить обновления…",
+  "Check for updates automatically": "Автоматически проверять обновления",
+  "Enable update installation…": "Разрешить установку обновлений…",
+  "Download and install…": "Скачать и установить…",
+  "Updates require your approval. The proxy may briefly disconnect while the service restarts.": "Установка требует подтверждения. При перезапуске службы подключение может ненадолго прерваться.",
+  "Checking for updates…": "Проверка обновлений…",
+  "You are using the latest available version.": "Установлена последняя доступная версия.",
+  "Could not check for updates.": "Не удалось проверить наличие обновлений.",
+  "Version {0} is available.": "Доступна версия {0}.",
+  "Downloading and verifying the update…": "Загрузка и проверка обновления…",
+  "Waiting for administrator approval…": "Ожидание подтверждения администратора…",
+  "Installing update…": "Установка обновления…",
+  "Update installed. Restart Proxai if needed.": "Обновление установлено. При необходимости перезапустите Proxai.",
+  "Download: {0} MB": "Размер загрузки: {0} МБ"
 }

@@ -3,6 +3,7 @@ import { call, onView, on, el, act } from "./common.js";
 import { initRoutes, loadRoutes, setLivePing } from "./routes.js";
 import { initServers, loadServers, openAdd } from "./servers.js";
 import { initApps, loadApps } from "./apps.js";
+import { renderUpdate as renderUpdateControls } from "./update-ui.js";
 
 localizeStatic();
 
@@ -277,6 +278,19 @@ $("log-copy").addEventListener("click", act($("log-copy"), err, async () => {
 
 let settings = null;
 
+const renderUpdate = info => renderUpdateControls(info, $, t);
+
+async function runUpdateAction(method) {
+  err.textContent = "";
+  try { await call(method); }
+  catch (e) { err.textContent = String(e?.message ?? e); }
+  finally { renderUpdate(await call("UpdateInfo")); }
+}
+$("update-check").onclick = () => runUpdateAction("CheckForUpdates");
+$("update-setup").onclick = () => runUpdateAction("SetupUpdateInstaller");
+$("update-install").onclick = () => runUpdateAction("InstallUpdate");
+on("update-info", e => { if (tab === "settings") renderUpdate(e.data); });
+
 async function loadSettings() {
   $("app-version").textContent = await call("AppVersion");
   settings = await call("Settings");
@@ -286,6 +300,8 @@ async function loadSettings() {
   $("set-down").checked = settings.notifyDown;
   $("set-delay").value = String(settings.notifyDelaySec);
   $("set-back").checked = settings.notifyBack;
+  $("set-auto-updates").checked = settings.autoCheckUpdates;
+  renderUpdate(await call("UpdateInfo"));
   $("cfg-path").textContent = await call("ConfigPath");
 
   const svc = await call("ServiceInfo");
@@ -325,6 +341,7 @@ async function saveSettings() {
     notifyDown: $("set-down").checked,
     notifyDelaySec: Number($("set-delay").value),
     notifyBack: $("set-back").checked,
+    autoCheckUpdates: $("set-auto-updates").checked,
   };
   try {
     await call("SaveSettings", settings);
@@ -333,7 +350,7 @@ async function saveSettings() {
     await loadSettings();
   }
 }
-for (const id of ["set-language", "set-login", "set-label", "set-down", "set-delay", "set-back"]) $(id).addEventListener("change", saveSettings);
+for (const id of ["set-language", "set-login", "set-label", "set-down", "set-delay", "set-back", "set-auto-updates"]) $(id).addEventListener("change", saveSettings);
 $("cfg-open").addEventListener("click", act(null, err, () => call("OpenConfig")));
 $("cfg-reveal").addEventListener("click", act(null, err, () => call("RevealConfig")));
 

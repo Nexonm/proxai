@@ -30,6 +30,7 @@ type GUI struct {
 	notifier    *notifications.NotificationService
 	client      *proxy.Client
 	diagnostics *diagnostics
+	updates     updateState
 
 	mu        sync.Mutex
 	cfg       *proxy.Config

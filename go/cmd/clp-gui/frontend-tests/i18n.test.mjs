@@ -57,7 +57,7 @@ test("English remains the default and does not change application data",async()=
 });
 
 test("catalog covers every literal t() call; placeholder indices stay intact",async()=>{
-  for(const name of ["details","popover","routes","servers","apps"]) {
+  for(const name of ["details","popover","routes","servers","apps","update-ui"]) {
     const js=await readFile(new URL(`../frontend/${name}.js`,import.meta.url),"utf8");
     for(const match of js.matchAll(/\bt\(("(?:[^"\\]|\\.)*")/g)) {
       const key=JSON.parse(match[1]);
