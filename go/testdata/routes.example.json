@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "listen": {
+    "socks": "127.0.0.1:1080",
+    "http": "127.0.0.1:1090"
+  },
+  "servers": {
+    "exit-a": {
+      "exitServer": true,
+      "city": "Exit",
+      "country": "XX",
+      "expectedIp": "192.0.2.10"
+    },
+    "relay-a": {
+      "exitServer": false,
+      "city": "Alpha",
+      "country": "XX"
+    },
+    "relay-b": {
+      "exitServer": false,
+      "city": "Beta",
+      "country": "XX"
+    },
+    "relay-c": {
+      "exitServer": false,
+      "city": "Gamma",
+      "country": "XX"
+    }
+  },
+  "routes": [
+    {
+      "name": "alpha",
+      "aliases": [
+        "to-alpha"
+      ],
+      "via": [
+        "relay-a"
+      ]
+    },
+    {
+      "name": "beta",
+      "aliases": [
+        "to-beta"
+      ],
+      "via": [
+        "relay-b"
+      ]
+    },
+    {
+      "name": "direct",
+      "aliases": [
+        "to-direct"
+      ],
+      "via": []
+    },
+    {
+      "name": "gamma",
+      "aliases": [
+        "to-gamma"
+      ],
+      "via": [
+        "relay-c"
+      ]
+    }
+  ]
+}

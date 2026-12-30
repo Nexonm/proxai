@@ -1,0 +1,27 @@
+# Local configs, credentials and generated state (examples live in go/testdata)
+.env
+.env.*
+routes.json
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*.pprof
+*.log
+*.db
+*.sqlite*
+*.app/
+*.zip
+*.dmg
+*.pkg
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+dist/
+build/
+coverage/
+*.test
+coverage.out
+/backup*/
+/bin/

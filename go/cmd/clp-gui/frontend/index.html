@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proxai</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  body { width: 360px; overflow: hidden; }
+  header { padding: 14px 12px 6px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  header .dot { margin-top: 4px; }
+  .head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  #title { font-size: 15px; font-weight: 600; }
+  .icon-btn { width: 28px; height: 28px; border: none; border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+  .icon-btn:hover { background: var(--hover); }
+  #body { padding: 2px 16px 12px 40px; font-size: 12px; line-height: 1.45; color: var(--text-2); -webkit-user-select: text; user-select: text; }
+  #body:empty { display: none; }
+  .pin { margin: 2px 14px 12px; padding: 7px 10px; border-radius: 8px; background: var(--bg-sub); display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .link-btn { border: none; background: transparent; padding: 0; color: var(--accent); font-size: 12px; }
+  .main { padding: 2px 14px 14px; }
+  .main .btn { width: 100%; min-height: 34px; }
+  .menu-row { width: 100%; min-height: 32px; padding: 0 10px; border: none; border-radius: 7px; background: transparent; display: flex; justify-content: space-between; align-items: center; }
+  .menu-row:hover { background: var(--hover); }
+  .footer { border-top: 1px solid var(--line); padding: 4px 6px 6px; display: flex; flex-direction: column; }
+  #more { display: none; }
+  #more.open { display: flex; flex-direction: column; }
+  #err:empty { display: none; }
+  #err { margin: 0 16px 10px; }
+  .setup { margin: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .setup .chain { padding: 8px 10px; background: var(--bg-sub); border-radius: 9px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; font-size: 12px; }
+  .setup .hop { padding: 2px 7px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
+  .setup .hop.todo { border-style: dashed; color: var(--text-2); }
+  .setup .arrow { color: var(--text-3); }
+  .setup .text { font-size: 12px; line-height: 1.45; color: var(--text-2); }
+  .setup .buttons { display: flex; gap: 8px; }
+  .setup .buttons .btn { flex: 1; }
+  .key { color: var(--text-3); font-size: 12px; }
+  .apps { padding: 2px 10px 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .tile { position: relative; min-height: 70px; padding: 8px 2px 6px; border: none; border-radius: 9px; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .tile:hover { background: var(--hover); }
+  .tile:disabled { opacity: .5; }
+  .tile .app-icon { width: 36px; height: 36px; }
+  .tile .label { max-width: 100%; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .on { position: absolute; top: 7px; right: calc(50% - 22px); width: 9px; height: 9px; border-radius: 50%; background: var(--ok); border: 2px solid var(--bg); }
+  .tile .on.warn { background: var(--warn); }
+  .tile.more .app-icon { border: 1.5px dashed var(--line-strong); border-radius: 9px; color: var(--text-2); font-size: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <span id="dot" class="dot tone-off" aria-hidden="true"></span>
+  <div class="head-text">
+    <div id="title">Connecting to the service…</div>
+    <div id="subtitle" class="small"></div>
+  </div>
+  <button id="more-btn" class="icon-btn" aria-label="More" aria-expanded="false">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/></svg>
+  </button>
+</header>
+<div id="more" class="footer" style="border-top: none; padding-top: 0">
+  <button class="menu-row" id="choose-server"><span>Choose server…</span></button>
+  <button class="menu-row" id="reconnect"><span>Reconnect</span></button>
+  <button class="menu-row" id="turn-off"><span>Turn off proxy</span></button>
+  <button class="menu-row" data-cmd="howto"><span>How it works</span></button>
+  <button class="menu-row" data-cmd="Quit"><span>Quit menu bar app</span><span class="small">proxy keeps running</span></button>
+</div>
+<div id="setup" class="setup" hidden>
+  <div class="chain"><span class="hop">Me</span><span class="arrow" aria-hidden="true">┄┄►</span><span id="setup-hop" class="hop todo">your server</span><span class="arrow" aria-hidden="true">──►</span><span class="hop">internet</span></div>
+  <div id="setup-text" class="text"></div>
+  <div class="buttons"><button id="setup-main" class="btn primary"></button><button id="setup-howto" class="btn">How it works</button></div>
+</div>
+<div id="body"></div>
+<div id="pin" class="pin" hidden><span id="pin-text"></span><button id="use-auto" class="link-btn">Use auto</button></div>
+<div id="apps" class="apps" hidden></div>
+<div id="main" class="main" hidden><button id="main-btn" class="btn"></button></div>
+<div id="err" class="error" role="alert"></div>
+<div class="footer">
+  <button class="menu-row" id="details"><span>Details…</span><span class="key">⌘D</span></button>
+</div>
+<script type="module" src="popover.js"></script>
+</body>
+</html>
