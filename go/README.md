@@ -8,7 +8,7 @@
 
 ## Проверки
 
-Из этого каталога на macOS:
+Из каталога `go/` на macOS с версией Go из [`go.mod`](go.mod), Xcode Command Line Tools, Node.js и Python 3:
 
 ```sh
 go test ./...
@@ -17,4 +17,4 @@ node --experimental-vm-modules --test cmd/clp-gui/frontend-tests/*.test.mjs
 python3 tests/gui-bundle-test.py
 ```
 
-Примеры маршрутов в `testdata/routes.example.json` вымышлены. Внешние интеграционные проверки включаются отдельно. Смена владельца и переустановка launchd проверяются в одноразовой macOS-среде, не на рабочем компьютере.
+Для тестов используйте [пример конфигурации](testdata/routes.example.json). Проверки реальных серверов запускаются отдельно. Для тестов смены владельца конфигурации и переустановки службы launchd нужна изолированная macOS-среда.
