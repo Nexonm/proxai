@@ -1,0 +1,35 @@
+name: Privileged macOS update acceptance
+
+on:
+  push:
+    branches: [feat/auto-update, test/proxai-update-acceptance]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-update-acceptance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-update:
+    if: github.repository == 'Nexonm/proxai' && (github.ref == 'refs/heads/feat/auto-update' || github.ref == 'refs/heads/test/proxai-update-acceptance') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      PROXAI_UPDATE_ACCEPTANCE: isolated-github-runner
+      CLP_AWG_CODEX_E2E: '0'
+      CLP_AWG_DOCKER_E2E: '0'
+      CLP_AWG_GUI_E2E: '0'
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go/go.mod
+          cache: false
+      - name: Real update, reject tampering and rollback on startup failure
+        run: ./go/tests/macos-update-acceptance.sh
