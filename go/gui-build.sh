@@ -39,7 +39,7 @@ done
 
 export MACOSX_DEPLOYMENT_TARGET=13.0
 CGO_ENABLED=1 go build -tags production -trimpath -ldflags "-s -w" -o "$OUT/Proxai-gui" ./cmd/clp-gui
-go build -trimpath -o "$OUT/Proxai-service" ./cmd/clp
+CGO_ENABLED=1 go build -trimpath -o "$OUT/Proxai-service" ./cmd/clp
 ln -s Proxai-gui "$OUT/clp-gui"
 ln -s Proxai-service "$OUT/proxai"
 
@@ -83,12 +83,9 @@ fi
 mv "$TMP/Proxai.app" "$APP"
 echo "installed: $APP"
 
-# launchd restarts the daemon right away, now from the new binary.
-# Only when launchd holds the service: a daemon started by up would just stop.
-if (launchctl print system/com.nexonm.proxai >/dev/null 2>&1 || launchctl print system/com.proxai >/dev/null 2>&1) && [ -S /tmp/proxai/api.sock ]; then
-  curl -s --max-time 5 --unix-socket /tmp/proxai/api.sock -X POST http://x/quit >/dev/null || true
-  echo "service daemon restarted on the new build"
-fi
+# An installed legacy service continues until the user explicitly repairs
+# it in Settings. Do not send an unauthenticated /quit to the old socket.
+echo "If the service is installed, use Settings -> Repair service to update it."
 
 # LaunchServices may not know the new bundle yet right after the move (-600).
 open "$APP" 2>/dev/null || { sleep 2; open "$APP"; }

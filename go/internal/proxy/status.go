@@ -7,9 +7,6 @@ import (
 	"net"
 	"net/http"
 	"net/url"
-	"os"
-	"path/filepath"
-	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -20,59 +17,6 @@ const (
 	apiURL       = "https://api.anthropic.com/"
 	probeTimeout = 10 * time.Second
 )
-
-// Runtime files live in /tmp/proxai (ProgramData on Windows), shared by
-// all users. The directory is 0777 without the sticky bit, so whichever user
-// runs the daemon can replace a socket left by another user.
-//
-// ponytail: any local user can talk to the daemon; restrict the directory to
-// a group if the Mac ever gets untrusted accounts.
-func runtimeDir() string {
-	if d := os.Getenv("CLP_RUNTIME_DIR"); d != "" {
-		return d // a second daemon for tests, next to the real one
-	}
-	if runtime.GOOS == "windows" {
-		return filepath.Join(os.Getenv("ProgramData"), "proxai")
-	}
-	return "/tmp/proxai"
-}
-
-func ensureRuntimeDir() error {
-	dir := runtimeDir()
-	if err := os.MkdirAll(dir, 0o777); err != nil {
-		return err
-	}
-	os.Chmod(dir, 0o777) // umask strips it on create; fails harmlessly if not ours
-	return nil
-}
-
-// SocketPath is the daemon API. Unix sockets work on Windows 10+ too.
-func SocketPath() string { return filepath.Join(runtimeDir(), "api.sock") }
-
-// LogPath is the daemon log, written by launchd or by `up` via stderr.
-func LogPath() string { return filepath.Join(runtimeDir(), "daemon.log") }
-
-func modeFile() string { return filepath.Join(runtimeDir(), "mode") }
-
-// Mode is what the daemon keeps up: "auto", "down" or "manual <route>".
-// It survives a daemon restart; a reboot clears /tmp and brings back auto.
-func ReadMode() string {
-	data, _ := os.ReadFile(modeFile())
-	if m := strings.TrimSpace(string(data)); m != "" {
-		return m
-	}
-	return "auto"
-}
-
-func WriteMode(mode string) error {
-	if err := ensureRuntimeDir(); err != nil {
-		return err
-	}
-	if err := os.WriteFile(modeFile(), []byte(mode+"\n"), 0o666); err != nil {
-		return err
-	}
-	return os.Chmod(modeFile(), 0o666) // the daemon may run as another user next time
-}
 
 // PinnedRoute is the route name of a "manual <route>" mode, or "".
 func PinnedRoute(mode string) string {

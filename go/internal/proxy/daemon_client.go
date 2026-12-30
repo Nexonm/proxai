@@ -17,9 +17,15 @@ import (
 // Client talks to the daemon over SocketPath.
 type Client struct{ hc *http.Client }
 
-func NewClient() *Client {
+func NewClient() *Client { return newClient(currentRuntime, 0) }
+
+func newClient(resolve func() (runtimeLocation, error), pid int) *Client {
 	tr := &http.Transport{DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
-		return (&net.Dialer{}).DialContext(ctx, "unix", SocketPath())
+		r, err := resolve()
+		if err != nil {
+			return nil, err
+		}
+		return r.dial(ctx, pid)
 	}}
 	return &Client{hc: &http.Client{Transport: tr}}
 }
@@ -122,7 +128,11 @@ func (c *Client) Log(since int64) (*LogChunk, error) {
 
 // Post calls a POST endpoint, e.g. "/up?route=fr".
 func (c *Client) Post(path string) error {
-	_, err := c.do(context.Background(), http.MethodPost, path)
+	return c.PostContext(context.Background(), path)
+}
+
+func (c *Client) PostContext(ctx context.Context, path string) error {
+	_, err := c.do(ctx, http.MethodPost, path)
 	return err
 }
 

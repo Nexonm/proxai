@@ -143,7 +143,7 @@ func (g *GUI) update(st *proxy.Status) {
 	g.status = st
 	tr := localizer(g.settings.Language)
 	v := buildView(cfg, st, g.checks, g.checkedAt, time.Now(), setupStep(cfg, st, serviceInstalled()), g.settings.Language)
-	if repair, detail := serviceRepairReason(serviceInstalled(), st, g.cfgErr); repair {
+	if repair, detail := serviceRepairReason(serviceInstalled(), st, g.cfgErr); repair || proxy.ServiceIPCNeedsRepair() {
 		v.Setup = ""
 		v.Icon, v.Tone, v.Title = "alert", "bad", tr("Background service needs repair")
 		v.Banner = &Banner{Tone: "warn", Title: v.Title, Body: tr("Proxai could not access its settings or start its service. Restore access without deleting your routes or keys."), Detail: detail, Action: "repair-service", ActionLabel: tr("Repair service…")}

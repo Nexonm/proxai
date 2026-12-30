@@ -8,7 +8,6 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -24,15 +23,23 @@ func daemon(cfgPath string) (*proxy.Client, error) {
 	if c.Alive() {
 		return c, nil
 	}
+	if err := proxy.CheckRuntime(); err != nil {
+		return nil, fmt.Errorf("cannot safely access IPC; repair the installed service if present: %w", err)
+	}
+	if os.Getenv("CLP_RUNTIME_DIR") == "" && serviceIPCInstalled() {
+		return nil, errors.New("installed service is unavailable; repair it instead of starting another daemon")
+	}
 	exe, err := os.Executable()
 	if err != nil {
 		return nil, err
 	}
 	cmd := exec.Command(exe, "run", "-idle", "-config", cfgPath)
-	if f, err := openLog(); err == nil {
-		cmd.Stderr = f
-		defer f.Close()
+	f, err := openLog()
+	if err != nil {
+		return nil, err
 	}
+	cmd.Stderr = f
+	defer f.Close()
 	cmd.SysProcAttr = detachAttr()
 	if err := cmd.Start(); err != nil {
 		return nil, err
@@ -46,18 +53,14 @@ func daemon(cfgPath string) (*proxy.Client, error) {
 	return nil, errors.New("daemon did not start, log: " + proxy.LogPath())
 }
 
-func openLog() (*os.File, error) {
-	path := proxy.LogPath()
-	os.MkdirAll(filepath.Dir(path), 0o777)
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o666)
-	if err == nil {
-		f.Chmod(0o666)
-	}
-	return f, err
-}
-
+func openLog() (*os.File, error) { return proxy.OpenLog(true) }
 func logSize() int64 {
-	fi, err := os.Stat(proxy.LogPath())
+	f, err := proxy.OpenLog(false)
+	if err != nil {
+		return 0
+	}
+	defer f.Close()
+	fi, err := f.Stat()
 	if err != nil {
 		return 0
 	}
@@ -74,7 +77,7 @@ func call(cfgPath, title, path string) error {
 	}
 	offset := logSize()
 	err = c.Post(path)
-	printLogSince(proxy.LogPath(), offset)
+	printLogSince(offset)
 	if st, serr := c.Status(true); serr == nil {
 		fmt.Println()
 		printStatus(st)
@@ -82,8 +85,8 @@ func call(cfgPath, title, path string) error {
 	return err
 }
 
-func printLogSince(path string, offset int64) {
-	f, err := os.Open(path)
+func printLogSince(offset int64) {
+	f, err := proxy.OpenLog(false)
 	if err != nil {
 		return
 	}
@@ -263,7 +266,13 @@ func runAttached(c *exec.Cmd, extraEnv []string) int {
 
 func cmdLogs(n int) int {
 	path := proxy.LogPath()
-	data, err := os.ReadFile(path)
+	f, err := proxy.OpenLog(false)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "No safe log file: %s\n", path)
+		return 1
+	}
+	defer f.Close()
+	data, err := io.ReadAll(f)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "No log file yet: %s\n", path)
 		return 1

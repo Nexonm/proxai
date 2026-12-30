@@ -2,7 +2,6 @@ package proxy
 
 import (
 	"context"
-	"errors"
 	"fmt"
 	"log"
 	"net"
@@ -71,9 +70,16 @@ func (d *Daemon) Serve(ctx context.Context, idle bool) error {
 	if u, err := user.Current(); err == nil {
 		d.user = u.Username
 	}
-	if err := ensureRuntimeDir(); err != nil {
+	r, err := currentRuntime()
+	if err != nil {
 		return err
 	}
+	ln, release, err := listenRuntime(r)
+	if err != nil {
+		return err
+	}
+	defer release()
+	defer ln.Close()
 	if d.CfgPath == SharedConfigPath() {
 		if err := CheckConfigStorage(d.CfgPath); err != nil {
 			d.configStorageError = err.Error()
@@ -96,15 +102,6 @@ func (d *Daemon) Serve(ctx context.Context, idle bool) error {
 	if d.storageError != "" {
 		d.Log.Printf("service private storage needs repair: %s", d.storageError)
 	}
-	if NewClient().Alive() {
-		return errors.New("another claude-proxy daemon is already running on " + SocketPath())
-	}
-	os.Remove(SocketPath())
-	ln, err := net.Listen("unix", SocketPath())
-	if err != nil {
-		return err
-	}
-	os.Chmod(SocketPath(), 0o666)
 	ctx, d.quit = context.WithCancel(ctx)
 	srv := &http.Server{Handler: d.handler(), ConnContext: func(ctx context.Context, c net.Conn) context.Context {
 		return context.WithValue(ctx, connKey{}, c)
@@ -130,7 +127,6 @@ func (d *Daemon) Serve(ctx context.Context, idle bool) error {
 	d.op.Lock()
 	d.downLocked()
 	d.op.Unlock()
-	os.Remove(SocketPath())
 	d.stats.event(statRoute{}, "daemon", "stop", 0, 0)
 	d.Log.Printf("daemon stopped")
 	return nil
