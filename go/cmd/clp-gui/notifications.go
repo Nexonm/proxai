@@ -76,7 +76,7 @@ func (g *GUI) registerNotificationActions() {
 				}
 			}
 		case actOpen, notifications.DefaultActionIdentifier:
-			g.OpenDetails("overview")
+			g.OpenDetails(notificationDetailsTab(r.ID))
 		}
 	})
 }

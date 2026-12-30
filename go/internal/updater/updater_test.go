@@ -594,3 +594,25 @@ func TestCentralDirectoryLimits(t *testing.T) {
 		})
 	}
 }
+
+func TestCheckDistinguishesVerifiedIncompatibleRelease(t *testing.T) {
+	pub, key := keyPair(t)
+	var envelope []byte
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write(envelope)
+	}))
+	defer srv.Close()
+	m := fixtureManifest(srv.URL, []byte("archive"))
+	envelope = sign(t, m, key)
+	c := clientFor(pub, srv.URL)
+	c.Arch = "amd64"
+	u, err := c.Check(context.Background())
+	if u != nil || !errors.Is(err, ErrIncompatible) {
+		t.Fatalf("incompatible check: candidate=%v err=%v", u, err)
+	}
+	c.CurrentVersion = m.Version
+	u, err = c.Check(context.Background())
+	if u != nil || err != nil {
+		t.Fatalf("current version: candidate=%v err=%v", u, err)
+	}
+}

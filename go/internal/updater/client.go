@@ -147,8 +147,8 @@ func (c *Client) get(ctx context.Context, address string) (*http.Response, error
 	return resp, nil
 }
 
-// Check reads the signed release feed. No newer compatible release returns
-// (nil, nil); malformed or unauthentic manifests are reported as errors.
+// Check reads the signed release feed. No newer release returns (nil, nil).
+// A verified newer but incompatible release returns ErrIncompatible.
 func (c *Client) Check(ctx context.Context) (*Update, error) {
 	origin, err := c.manifestOrigin()
 	if err != nil {
@@ -169,7 +169,7 @@ func (c *Client) Check(ctx context.Context) (*Update, error) {
 		return nil, err
 	}
 	u, err := c.VerifyEnvelope(raw)
-	if errors.Is(err, ErrNotNewer) || errors.Is(err, ErrIncompatible) {
+	if errors.Is(err, ErrNotNewer) {
 		return nil, nil
 	}
 	return u, err

@@ -4,6 +4,7 @@ export function renderUpdate(info, $, t) {
     idle: t("Check for an update when you are ready."),
     checking: t("Checking for updates…"),
     current: t("You are using the latest available version."),
+    incompatible: t("A newer version is available, but it does not support this Mac."),
     unavailable: t("Could not check for updates."),
     available: t("Version {0} is available.", info.version),
     downloading: t("Downloading and verifying the update…"),
@@ -12,7 +13,7 @@ export function renderUpdate(info, $, t) {
     installed: t("Update installed. Restart Proxai if needed."),
   };
   $("update-status").textContent = (status[info.state] || status.idle) + (info.error ? " " + info.error : "");
-  const available = !!info.version && !["installed", "current", "unavailable"].includes(info.state);
+  const available = !!info.version && !["installed", "current", "unavailable", "incompatible"].includes(info.state);
   $("update-notes").textContent = info.notes || "";
   $("update-notes").hidden = !available || !info.notes;
   $("update-check").disabled = busy;

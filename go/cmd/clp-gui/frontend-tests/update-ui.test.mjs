@@ -37,11 +37,12 @@ test("download and install cannot be clicked twice",()=>{
 });
 
 test("checked, unavailable, and installed states do not present install button",()=>{
-  for(const state of ["current","unavailable","installed"]) {
+  for(const state of ["current","unavailable","installed","incompatible"]) {
     const $=fixture({state,version:"0.3.1",notes:"old",helperReady:true,error:state==="unavailable"?"signature rejected":""});
     assert.equal($("update-install-row").hidden,true);
     assert.equal($("update-notes").hidden,true);
     assert.equal($("update-check").disabled,false);
+    if(state==="incompatible") assert.match($("update-status").textContent,/does not support this Mac/);
     if(state==="unavailable") assert.match($("update-status").textContent,/signature rejected/);
   }
 });

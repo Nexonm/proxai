@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nexonm/proxai/releases/latest"><img alt="Version 0.3.0" src="docs/assets/version.svg"></a>
+  <a href="https://github.com/Nexonm/proxai/releases/latest"><img alt="Version 0.3.1" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
   <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
 </p>

@@ -90,22 +90,51 @@ func productionUpdateClient() (*updater.Client, error) {
 // CheckForUpdates is also callable from the UI; a check cannot launch or
 // replace anything. A failed or incompatible check never leaves an old offer.
 func (g *GUI) CheckForUpdates() UpdateInfo {
+	return g.checkForUpdates(false, checkUpdateFeed, g.notifyUpdate)
+}
+
+func checkUpdateFeed() (*updater.Update, error) {
+	c, err := productionUpdateClient()
+	if err != nil {
+		return nil, err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	return c.Check(ctx)
+}
+
+func (g *GUI) checkForUpdates(automatic bool, check func() (*updater.Update, error), notify func(string)) UpdateInfo {
+	if automatic {
+		g.mu.Lock()
+		enabled := g.settings.AutoCheckUpdates
+		g.mu.Unlock()
+		if !enabled {
+			return g.UpdateInfo()
+		}
+	}
 	if !g.beginUpdate("checking") {
 		return g.UpdateInfo()
 	}
-	c, err := productionUpdateClient()
-	var u *updater.Update
-	if err == nil {
-		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-		defer cancel()
-		u, err = c.Check(ctx)
-	}
+	u, err := check()
 	info := UpdateInfo{State: "current"}
-	if err != nil {
+	switch {
+	case errors.Is(err, updater.ErrIncompatible):
+		info.State = "incompatible"
+	case err != nil:
 		info.State, info.Error = "unavailable", err.Error()
-	}
-	if u != nil && err == nil {
+	case u != nil:
 		info = updateInfoFor(u, "available")
+	}
+	if err != nil {
+		u = nil
+	}
+	if automatic && u != nil {
+		g.mu.Lock()
+		enabled := g.settings.AutoCheckUpdates
+		g.mu.Unlock()
+		if enabled {
+			notify(u.Manifest.Version)
+		}
 	}
 	g.finishUpdate(info, u)
 	return g.UpdateInfo()
@@ -117,12 +146,7 @@ func updateInfoFor(u *updater.Update, state string) UpdateInfo {
 
 func (g *GUI) updateLoop(ctx context.Context) {
 	check := func() {
-		g.mu.Lock()
-		enabled := g.settings.AutoCheckUpdates
-		g.mu.Unlock()
-		if enabled {
-			g.CheckForUpdates()
-		}
+		g.checkForUpdates(true, checkUpdateFeed, g.notifyUpdate)
 	}
 	check()
 	ticker := time.NewTicker(updateEvery)
