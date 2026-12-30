@@ -7,7 +7,7 @@
 <p align="center">Подключайте нужные приложения через свои серверы, не меняя сетевое подключение всего Mac.</p>
 
 <p align="center">
-  <a href="https://github.com/Nexonm/proxai/tree/v0.2.4"><img alt="Версия 0.2.4" src="docs/assets/version.svg"></a>
+  <a href="https://github.com/Nexonm/proxai/tree/v0.2.5"><img alt="Версия 0.2.5" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
   <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
 </p>
@@ -17,7 +17,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Закрытая версия.** 0.2.4 не прошла нотариализацию Apple. Proxai можно собрать из исходного кода; публичные установщики и автообновления пока недоступны. Подробнее в [чек-листе релиза](docs/release-checklist.md).
+> **Закрытая версия.** 0.2.5 не прошла нотариализацию Apple. Proxai можно собрать из исходного кода; публичные установщики и автообновления пока недоступны. Подробнее в [чек-листе релиза](docs/release-checklist.md).
 
 ## О проекте
 

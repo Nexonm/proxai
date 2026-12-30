@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nexonm/proxai/tree/v0.2.4"><img alt="Version 0.2.4" src="docs/assets/version.svg"></a>
+  <a href="https://github.com/Nexonm/proxai/tree/v0.2.5"><img alt="Version 0.2.5" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
   <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
 </p>
@@ -19,7 +19,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Private preview.** Version 0.2.4 is not notarized. Build Proxai from source; public installers and automatic updates are not available yet. See the [release checklist](docs/release-checklist.md).
+> **Private preview.** Version 0.2.5 is not notarized. Build Proxai from source; public installers and automatic updates are not available yet. See the [release checklist](docs/release-checklist.md).
 
 ## Why Proxai?
 
