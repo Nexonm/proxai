@@ -26,4 +26,4 @@ sudo /Applications/Proxai.app/Contents/MacOS/Proxai-service service repair
 
 ## Проверки миграции
 
-[Acceptance-тест на macOS 15](https://github.com/Nexonm/proxai/actions/runs/52786121181) прошёл с оригинальным архивом 0.2.3. Сценарий [`go/tests/macos-service-acceptance.sh`](../go/tests/macos-service-acceptance.sh) предназначен только для одноразового доверенного GitHub-hosted runner и использует синтетические данные. Проверен перезапуск задания launchd, а не полная перезагрузка macOS. Запуск через Finder и Migration Assistant ещё не проверены.
+Acceptance-тест на macOS 15 прошёл с оригинальным архивом 0.2.3. Сценарий [`go/tests/macos-service-acceptance.sh`](../go/tests/macos-service-acceptance.sh) предназначен только для одноразового доверенного GitHub-hosted runner и использует синтетические данные. Проверен перезапуск задания launchd, а не полная перезагрузка macOS. Запуск через Finder и Migration Assistant ещё не проверены.
