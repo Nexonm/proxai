@@ -42,6 +42,9 @@ class BundleTest(unittest.TestCase):
             info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
             self.assertEqual(info["CFBundleIdentifier"], "com.nexonm.proxai.gui")
             self.assertEqual(info["CFBundleExecutable"], "Proxai-gui")
+            self.assertEqual(info["CFBundleIconFile"], "Proxai.icns")
+            expected_icon = build.parent / "cmd/clp-gui/icons/Proxai.icns"
+            self.assertEqual((app / "Contents/Resources/Proxai.icns").read_bytes(), expected_icon.read_bytes())
             self.assertEqual(info["CFBundleName"], "Proxai-gui")
             self.assertEqual(info["CFBundleDisplayName"], "Proxai-gui")
             for old, new in (("proxai", "Proxai-service"), ("clp-gui", "Proxai-gui")):
@@ -60,6 +63,7 @@ class BundleTest(unittest.TestCase):
             package_dest = root / "package"
             subprocess.run(["/bin/bash", str(build), "--package", str(package_dest)], env=env, check=True, capture_output=True)
             self.assertTrue((package_dest / "Proxai.app/Contents/MacOS/Proxai-service").exists())
+            self.assertEqual((package_dest / "Proxai.app/Contents/Resources/Proxai.icns").read_bytes(), expected_icon.read_bytes())
             package_calls = [json.loads(line) for line in log.read_text().splitlines()]
             self.assertNotIn("osascript", {call[0] for call in package_calls})
             self.assertNotIn("open", {call[0] for call in package_calls})

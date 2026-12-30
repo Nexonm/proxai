@@ -192,6 +192,7 @@ Node.js and Python 3 are needed for the latter two checks. External server and p
 - [Security policy](SECURITY.md) — how to report security issues privately.
 - [Code of conduct](CODE_OF_CONDUCT.md) — community expectations.
 - [Dependency license inventory](docs/dependency-licenses.md) — third-party license review.
+- [Brand assets](docs/branding.md) — logo and visual identity.
 - [Third-party notices](go/THIRD_PARTY_AWG_LICENSES.txt) — AmneziaWG-related dependency notices.
 
 ## License

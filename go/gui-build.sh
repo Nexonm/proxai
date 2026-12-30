@@ -31,6 +31,7 @@ trap 'rm -rf "$TMP"' EXIT
 OUT="$TMP/Proxai.app/Contents/MacOS"
 mkdir -p "$OUT" "$TMP/Proxai.app/Contents/Resources"
 AWG_RESOURCES="$TMP/Proxai.app/Contents/Resources"
+cp cmd/clp-gui/icons/Proxai.icns "$AWG_RESOURCES/Proxai.icns"
 for arch in amd64 arm64; do
   CGO_ENABLED=0 GOOS=linux GOARCH="$arch" go build -trimpath -ldflags "-s -w" -o "$TMP/clp-awg-server-$arch" ./cmd/clp-awg-server
   gzip -9 -c "$TMP/clp-awg-server-$arch" > "$AWG_RESOURCES/clp-awg-server-linux-$arch.gz"
@@ -51,6 +52,7 @@ cat > "$TMP/Proxai.app/Contents/Info.plist" <<EOF
     <key>CFBundleDisplayName</key><string>Proxai-gui</string>
     <key>CFBundleIdentifier</key><string>com.nexonm.proxai.gui</string>
     <key>CFBundleExecutable</key><string>Proxai-gui</string>
+    <key>CFBundleIconFile</key><string>Proxai.icns</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
