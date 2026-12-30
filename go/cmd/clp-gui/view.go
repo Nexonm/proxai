@@ -51,7 +51,7 @@ type RouteRow struct {
 	Label    string `json:"label"`
 	Path     string `json:"path"`
 	Latency  string `json:"latency"`
-	Failed   bool   `json:tr("failed")`
+	Failed   bool   `json:"failed"`
 	Selected bool   `json:"selected"`
 	Active   bool   `json:"active"`
 }
