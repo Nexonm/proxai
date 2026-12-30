@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://github.com/Nexonm/proxai/tree/v0.2.4"><img alt="Version 0.2.4" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
+  <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
   <img alt="Private preview" src="docs/assets/preview.svg">
 </p>
 
@@ -187,6 +188,12 @@ Node.js and Python 3 are needed for the latter two checks. External server and p
 
 - [Changelog](CHANGELOG.md) — changes by version.
 - [Release checklist](docs/release-checklist.md) — remaining security, migration and publishing work.
+- [Contributing guide](CONTRIBUTING.md) — how to submit changes.
+- [Security policy](SECURITY.md) — how to report security issues privately.
+- [Code of conduct](CODE_OF_CONDUCT.md) — community expectations.
+- [Dependency license inventory](docs/dependency-licenses.md) — third-party license review.
 - [Third-party notices](go/THIRD_PARTY_AWG_LICENSES.txt) — AmneziaWG-related dependency notices.
 
-Proxai is currently a private project; no project-wide open-source license has been selected. Do not treat the third-party notices as a license to redistribute Proxai itself.
+## License
+
+Proxai is licensed under the [MIT License](LICENSE). Third-party components retain their own licenses. The repository and binary distribution remain in private preview.

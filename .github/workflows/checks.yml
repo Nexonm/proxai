@@ -1,0 +1,49 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  macos:
+    name: macOS tests
+    runs-on: macos-15
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: go
+    env:
+      CLP_AWG_CODEX_E2E: '0'
+      CLP_AWG_DOCKER_E2E: '0'
+      CLP_AWG_GUI_E2E: '0'
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Go tests
+        run: go test ./...
+      - name: Go race tests
+        run: go test -race ./...
+      - name: Frontend tests
+        run: node --experimental-vm-modules --test cmd/clp-gui/frontend-tests/*.test.mjs
+      - name: Bundle layout tests
+        run: python3 tests/gui-bundle-test.py

@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/Nexonm/proxai/tree/v0.2.4"><img alt="Версия 0.2.4" src="docs/assets/version.svg"></a>
   <img alt="macOS 13+" src="docs/assets/platform.svg">
+  <a href="LICENSE"><img alt="MIT License" src="docs/assets/license.svg"></a>
   <img alt="Закрытая версия" src="docs/assets/preview.svg">
 </p>
 
@@ -183,6 +184,12 @@ python3 tests/gui-bundle-test.py
 
 - [История версий](CHANGELOG.md) — изменения по релизам.
 - [Чек-лист релиза](docs/release-checklist.md) — оставшиеся проверки безопасности, миграций и публикации.
+- [Правила участия](CONTRIBUTING.md) — как предлагать изменения.
+- [Политика безопасности](SECURITY.md) — как сообщать об уязвимостях.
+- [Кодекс поведения](CODE_OF_CONDUCT.md) — правила общения.
+- [Лицензии зависимостей](docs/dependency-licenses.md) — перечень проверенных лицензий.
 - [Лицензии сторонних компонентов](go/THIRD_PARTY_AWG_LICENSES.txt) — уведомления для зависимостей AmneziaWG.
 
-Proxai пока является закрытым проектом. Лицензия на распространение самого проекта ещё не выбрана; лицензии зависимостей не заменяют её.
+## Лицензия
+
+Исходный код Proxai распространяется по [лицензии MIT](LICENSE). Сторонние компоненты сохраняют собственные лицензии. Репозиторий и распространение готовых сборок пока остаются закрытыми.
